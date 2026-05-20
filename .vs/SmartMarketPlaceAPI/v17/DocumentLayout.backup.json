@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|c:\\users\\asus\\desktop\\testwalk\\smartmarketplaceapi\\smartmarketplaceapi\\data\\marketauthdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|solutionrelative:smartmarketplaceapi\\data\\marketauthdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|c:\\users\\asus\\desktop\\testwalk\\smartmarketplaceapi\\smartmarketplaceapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|solutionrelative:smartmarketplaceapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|c:\\users\\asus\\desktop\\testwalk\\smartmarketplaceapi\\smartmarketplaceapi\\migrations\\marketauthdb\\20260506220836_initialauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|solutionrelative:smartmarketplaceapi\\migrations\\marketauthdb\\20260506220836_initialauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|c:\\users\\asus\\desktop\\testwalk\\smartmarketplaceapi\\smartmarketplaceapi\\migrations\\20260506220759_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90620189-D388-493A-ACA8-2DD4CDC0A505}|SmartMarketPlaceAPI\\SmartMarketPlaceAPI.csproj|solutionrelative:smartmarketplaceapi\\migrations\\20260506220759_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "20260506220836_InitialAuth.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Migrations\\MarketAuthDb\\20260506220836_InitialAuth.cs",
+              "RelativeDocumentMoniker": "SmartMarketPlaceAPI\\Migrations\\MarketAuthDb\\20260506220836_InitialAuth.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Migrations\\MarketAuthDb\\20260506220836_InitialAuth.cs",
+              "RelativeToolTip": "SmartMarketPlaceAPI\\Migrations\\MarketAuthDb\\20260506220836_InitialAuth.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T22:08:36.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20260506220759_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Migrations\\20260506220759_InitialCreate.cs",
+              "RelativeDocumentMoniker": "SmartMarketPlaceAPI\\Migrations\\20260506220759_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Migrations\\20260506220759_InitialCreate.cs",
+              "RelativeToolTip": "SmartMarketPlaceAPI\\Migrations\\20260506220759_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T22:07:59.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "SmartMarketPlaceAPI\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "SmartMarketPlaceAPI\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAiwBIAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T16:03:03.393Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MarketAuthDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Data\\MarketAuthDbContext.cs",
+              "RelativeDocumentMoniker": "SmartMarketPlaceAPI\\Data\\MarketAuthDbContext.cs",
+              "ToolTip": "C:\\Users\\ASUS\\Desktop\\TestWalk\\SmartMarketPlaceAPI\\SmartMarketPlaceAPI\\Data\\MarketAuthDbContext.cs",
+              "RelativeToolTip": "SmartMarketPlaceAPI\\Data\\MarketAuthDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T15:50:36.815Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

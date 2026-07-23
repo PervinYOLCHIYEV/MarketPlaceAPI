@@ -8,6 +8,6 @@ namespace SmartMarketPlaceAPI.Repositories
         Task<(Payment? payment, string? error)>  CreatePaymentAsync(string userId , BankCardDto bankCardDto , int orderId);
         Task<List<Payment>?> GetPaymentsAsync(string userId);
         Task<List<Payment>?> GetAllPaymentsAsync();
-        Task<Payment?> GetPaymentByIdAsync(string userId , int orderId);
+        Task<Payment?> GetPaymentByIdAsync(string userId , int paymentId);
     }
 }

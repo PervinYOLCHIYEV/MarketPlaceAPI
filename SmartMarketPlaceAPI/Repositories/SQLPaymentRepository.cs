@@ -63,9 +63,9 @@ namespace SmartMarketPlaceAPI.Repositories
             return await dbContext.Payments.Include(x=> x.PaymentStatus).Include(x => x.Order).ToListAsync();
         }
 
-        public async Task<Payment?> GetPaymentByIdAsync(string userId, int orderId)
+        public async Task<Payment?> GetPaymentByIdAsync(string userId, int paymentId)
         {
-            return await dbContext.Payments.Include(x => x.PaymentStatus).Include(x => x.Order).FirstOrDefaultAsync(x=> x.OrderId == orderId && x.Order.UserId==userId);
+            return await dbContext.Payments.Include(x => x.PaymentStatus).Include(x => x.Order).FirstOrDefaultAsync(x=> x.Id == paymentId && x.Order.UserId==userId);
         }
 
         public async Task<List<Payment>?> GetPaymentsAsync(string userId)

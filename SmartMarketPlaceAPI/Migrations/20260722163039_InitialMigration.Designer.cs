@@ -3,17 +3,20 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using SmartMarketPlaceAPI.Data;
 
 #nullable disable
 
-namespace SmartMarketPlaceAPI.Migrations.MarketAuthDb
+namespace SmartMarketPlaceAPI.Migrations
 {
     [DbContext(typeof(MarketAuthDbContext))]
-    partial class MarketAuthDbContextModelSnapshot : ModelSnapshot
+    [Migration("20260722163039_InitialMigration")]
+    partial class InitialMigration
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -54,7 +57,7 @@ namespace SmartMarketPlaceAPI.Migrations.MarketAuthDb
                             Id = "ec63f783-e06e-4004-b75b-45bacf8ede83",
                             ConcurrencyStamp = "ec63f783-e06e-4004-b75b-45bacf8ede83",
                             Name = "Admin",
-                            NormalizedName = "ADMİN"
+                            NormalizedName = "ADMIN"
                         },
                         new
                         {

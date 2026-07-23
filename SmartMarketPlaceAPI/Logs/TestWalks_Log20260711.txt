@@ -1,0 +1,28 @@
+2026-07-11 15:38:32.611 +04:00 [INF] User profile is available. Using 'C:\Users\ASUS\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-11 15:38:33.209 +04:00 [INF] Now listening on: https://localhost:7057
+2026-07-11 15:38:33.213 +04:00 [INF] Now listening on: http://localhost:5127
+2026-07-11 15:38:33.474 +04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-11 15:38:33.480 +04:00 [INF] Hosting environment: Development
+2026-07-11 15:38:33.490 +04:00 [INF] Content root path: C:\Users\ASUS\Desktop\C# Projects\SmartMarketPlaceAPI\SmartMarketPlaceAPI
+2026-07-11 15:38:34.294 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger - null null
+2026-07-11 15:38:34.513 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger - 301 0 null 232.1653ms
+2026-07-11 15:38:34.520 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger/index.html - null null
+2026-07-11 15:38:34.624 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger/index.html - 200 null text/html;charset=utf-8 104.8079ms
+2026-07-11 15:38:34.633 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-11 15:38:34.630 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger/swagger-ui-bundle.js - null null
+2026-07-11 15:38:34.630 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger/swagger-ui.css - null null
+2026-07-11 15:38:34.631 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/_framework/aspnetcore-browser-refresh.js - null null
+2026-07-11 15:38:34.643 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/_vs/browserLink - null null
+2026-07-11 15:38:34.725 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/_framework/aspnetcore-browser-refresh.js - 200 13774 application/javascript; charset=utf-8 94.3589ms
+2026-07-11 15:38:34.737 +04:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2026-07-11 15:38:34.738 +04:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2026-07-11 15:38:34.755 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger/swagger-ui-standalone-preset.js - 200 230280 text/javascript 123.7644ms
+2026-07-11 15:38:34.759 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger/swagger-ui.css - 200 152034 text/css 129.314ms
+2026-07-11 15:38:34.758 +04:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2026-07-11 15:38:34.806 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger/swagger-ui-bundle.js - 200 1456926 text/javascript 176.325ms
+2026-07-11 15:38:34.811 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/_vs/browserLink - 200 null text/javascript; charset=UTF-8 170.1336ms
+2026-07-11 15:38:34.942 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger/v1/swagger.json - null null
+2026-07-11 15:38:34.965 +04:00 [INF] Request starting HTTP/2 GET https://localhost:7057/swagger/favicon-32x32.png - null null
+2026-07-11 15:38:34.972 +04:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2026-07-11 15:38:34.974 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 32.4079ms
+2026-07-11 15:38:34.976 +04:00 [INF] Request finished HTTP/2 GET https://localhost:7057/swagger/favicon-32x32.png - 200 628 image/png 11.1288ms

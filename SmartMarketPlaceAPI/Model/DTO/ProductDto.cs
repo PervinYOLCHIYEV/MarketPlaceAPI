@@ -10,6 +10,7 @@ namespace SmartMarketPlaceAPI.Model.DTO
         public int Quantity { get; set; }
 
         //Navigation property to Category
-        public CategoryDto Category { get; set; }
+
+        public int CategoryId { get; set; }
     }
 }

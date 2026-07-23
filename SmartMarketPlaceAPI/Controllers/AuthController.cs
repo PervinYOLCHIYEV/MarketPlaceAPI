@@ -17,11 +17,15 @@ namespace SmartMarketPlaceAPI.Controllers
         private readonly UserManager<IdentityUser> userManager;
 
         private readonly ITokenRepository tokenRepository;
-        public AuthController(UserManager<IdentityUser> userManager, ITokenRepository tokenRepository)
+        private readonly MarketAuthDbContext marketAuthDbContext;
+
+        public AuthController(UserManager<IdentityUser> userManager, ITokenRepository tokenRepository , MarketAuthDbContext marketAuthDbContext)
         {
             this.userManager = userManager;
             this.tokenRepository = tokenRepository;
-           
+            this.marketAuthDbContext = marketAuthDbContext;
+
+
         }
         //Register
         [HttpPost]
@@ -30,28 +34,54 @@ namespace SmartMarketPlaceAPI.Controllers
         public async Task<IActionResult> Register([FromBody] UserRegisterRequestDto userRegisterRequestDto)
         {
           
+            using var transaction = await marketAuthDbContext.Database.BeginTransactionAsync();
+
+            try
+            {
                 var identityUser = new IdentityUser
                 {
                     UserName = userRegisterRequestDto.UserName,
                     Email = userRegisterRequestDto.UserName
                 };
 
-                var identityResult = await userManager.CreateAsync(identityUser, userRegisterRequestDto.Password);
-                if (identityResult.Succeeded)
-                {
-                    if (userRegisterRequestDto.Roles != null && userRegisterRequestDto.Roles.Any())
-                    {
-                        identityResult = await userManager.AddToRolesAsync(identityUser, userRegisterRequestDto.Roles);
-                        if (identityResult.Succeeded)
-                        {  
-                            return Ok(identityResult);
-                        }
+                var identityResult = await userManager.CreateAsync(
+                    identityUser,
+                    userRegisterRequestDto.Password);
 
-                         return BadRequest(identityResult.Errors);
-                    }
-                    return BadRequest("There are no any roles in the list  ");
+                if(!identityResult.Succeeded)
+                {
+                    await transaction.RollbackAsync();
+                    return BadRequest(identityResult.Errors);
                 }
-                else return BadRequest(identityResult.Errors);
+
+                if(userRegisterRequestDto.Roles == null && !userRegisterRequestDto.Roles.Any())
+                {
+                        await transaction.RollbackAsync();
+                    return BadRequest("No roles were provided.");
+                }
+
+                identityResult = await userManager.AddToRolesAsync(identityUser, userRegisterRequestDto.Roles);
+
+                if (!identityResult.Succeeded)
+                {
+                    await transaction.RollbackAsync();
+                    return BadRequest(identityResult.Errors);
+                }
+
+                await transaction.CommitAsync();
+                return Ok("User registered successfully.");
+
+            }
+            catch(Exception ex)
+            {
+                await transaction.RollbackAsync();
+
+                return StatusCode(StatusCodes.Status500InternalServerError, new
+                {
+                    Message = "An unexpected error occurred.",
+                    Error = ex.Message
+                });
+            }
         }
 
         //Login

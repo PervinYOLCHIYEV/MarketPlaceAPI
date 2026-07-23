@@ -13,8 +13,6 @@ namespace SmartMarketPlaceAPI.Model.Domain
         public string PostalCode { get; set; }
         public bool IsDefault { get; set; }
 
-
         public string UserId { get; set; }
-        public IdentityUser User { get; set; }
     }
 }

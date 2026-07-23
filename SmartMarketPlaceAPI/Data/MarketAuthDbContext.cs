@@ -24,14 +24,14 @@ namespace SmartMarketPlaceAPI.Data
                     Id = adminId,
                    ConcurrencyStamp = adminId,
                    Name="Admin",
-                   NormalizedName = "Admin".ToUpper()
+                   NormalizedName = "Admin".ToUpperInvariant()
                 },
                 new IdentityRole()
                 {
                     Id= userId,
                     ConcurrencyStamp = userId,
                     Name = "User",
-                    NormalizedName = "User".ToUpper()
+                    NormalizedName = "User".ToUpperInvariant()
                 }
             };
 

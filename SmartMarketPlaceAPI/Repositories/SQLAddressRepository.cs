@@ -54,18 +54,41 @@ namespace SmartMarketPlaceAPI.Repositories
 
         public async Task<UserAddress?> UpdateUserAddressByIdAsync(string userId, int id, UserAddress userAddress)
         {
-            var existingAddress = await dbContext.UserAddresses.FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+            var existingAddress = await dbContext.UserAddresses
+                .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+
             if (existingAddress == null)
             {
                 return null;
             }
-            existingAddress.Street = userAddress.Street;
-            existingAddress.City = userAddress.City;
-            existingAddress.State = userAddress.State;
-            existingAddress.Country = userAddress.Country;
-            existingAddress.PostalCode = userAddress.PostalCode;
+
+            if (!string.IsNullOrWhiteSpace(userAddress.Street))
+            {
+                existingAddress.Street = userAddress.Street;
+            }
+
+            if (!string.IsNullOrWhiteSpace(userAddress.City))
+            {
+                existingAddress.City = userAddress.City;
+            }
+
+            if (!string.IsNullOrWhiteSpace(userAddress.State))
+            {
+                existingAddress.State = userAddress.State;
+            }
+
+            if (!string.IsNullOrWhiteSpace(userAddress.Country))
+            {
+                existingAddress.Country = userAddress.Country;
+            }
+
+            if (!string.IsNullOrWhiteSpace(userAddress.PostalCode))
+            {
+                existingAddress.PostalCode = userAddress.PostalCode;
+            }
 
             await dbContext.SaveChangesAsync();
+
             return existingAddress;
         }
 

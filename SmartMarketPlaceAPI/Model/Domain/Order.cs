@@ -16,7 +16,6 @@ namespace SmartMarketPlaceAPI.Model.Domain
 
         //Navigation properties 
         public string UserId { get; set; }
-        public IdentityUser User { get; set; }
 
         public int OrderStatusId { get; set; }
         public OrderStatus OrderStatus { get; set; }

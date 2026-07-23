@@ -15,6 +15,7 @@ namespace SmartMarketPlaceAPI.Model.DTO
         [Required]
         public int Quantity { get; set; }
 
+        [Required]
         public int CategoryId { get; set; }
 
     }

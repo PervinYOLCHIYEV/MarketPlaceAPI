@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace SmartMarketPlaceAPI.Migrations.MarketAuthDb
+namespace SmartMarketPlaceAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialAuth : Migration
+    public partial class InitialMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -164,7 +164,7 @@ namespace SmartMarketPlaceAPI.Migrations.MarketAuthDb
                 values: new object[,]
                 {
                     { "ak73f783-e06d-4444-b66b-65bacf8ede83", "ak73f783-e06d-4444-b66b-65bacf8ede83", "User", "USER" },
-                    { "ec63f783-e06e-4004-b75b-45bacf8ede83", "ec63f783-e06e-4004-b75b-45bacf8ede83", "Admin", "ADMİN" }
+                    { "ec63f783-e06e-4004-b75b-45bacf8ede83", "ec63f783-e06e-4004-b75b-45bacf8ede83", "Admin", "ADMIN" }
                 });
 
             migrationBuilder.CreateIndex(

@@ -19,13 +19,14 @@ namespace SmartMarketPlaceAPI.Mapper
             CreateMap<AddItemDto, CartItem>().ReverseMap();
             CreateMap<UpdateItemDto, CartItem>().ReverseMap();
             CreateMap<RemoveItemDto, CartItem>().ReverseMap();
-            CreateMap<Order, OrderDto>().ReverseMap();
+            CreateMap<Order, OrderDto>().ForMember(dest => dest.Status,opt => opt.MapFrom(src => src.OrderStatus));
+            CreateMap<Payment, PaymentDto>().ForMember(dest => dest.PaymentStatus, opt => opt.MapFrom(src => src.PaymentStatus));
             CreateMap<OrderItem, OrderItemDto>().ReverseMap();
             CreateMap<OrderStatus, OrderStatusDto>().ReverseMap();
             CreateMap<UpdateOrderStatusDto, OrderStatus>().ReverseMap();
             CreateMap<AddUserAddressDto, UserAddress>().ReverseMap();
             CreateMap<UserAddress, UserAddressDto>().ReverseMap();
-            CreateMap<Payment, PaymentDto>().ReverseMap();
+            CreateMap<UserAddress,UpdateUserAddressDto>().ReverseMap();
             CreateMap<PaymentStatus, PaymentStatusDto>().ReverseMap();
         }
     }

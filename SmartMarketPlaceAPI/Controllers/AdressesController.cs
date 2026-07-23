@@ -98,7 +98,7 @@ namespace SmartMarketPlaceAPI.Controllers
         [HttpPut]
         [Authorize(Roles = "User")]
         [Route("{id:int}/update")]
-        public async Task<IActionResult> UpdateAddressById([FromRoute] int id, [FromBody] AddUserAddressDto updateUserAddressDto)
+        public async Task<IActionResult> UpdateAddressById([FromRoute] int id, [FromBody] UpdateUserAddressDto updateUserAddressDto)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null)

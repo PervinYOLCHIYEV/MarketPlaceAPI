@@ -25,6 +25,23 @@ namespace SmartMarketPlaceAPI.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateProduct([FromBody] AddProductDto productDto)
         {
+            if(productDto.Quantity <= 0)
+            {
+                return BadRequest("Quantity cannot be negative");
+            }
+            if(productDto.Price <= 0)
+            {
+                return BadRequest("Price cannot be negative");
+            }
+            if(string.IsNullOrWhiteSpace(productDto.ProductName))
+            {
+                return BadRequest("Product name cannot be empty");
+            }
+            if(productDto.CategoryId <= 0)
+            {
+                return BadRequest("CategoryId cannot be negative or 0");
+            }
+
             var product = mapper.Map<Product>(productDto);
              var result = await repository.CreateProductAsync(product);
             if (result.product == null)

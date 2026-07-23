@@ -8,6 +8,5 @@ namespace SmartMarketPlaceAPI.Model.Domain
         public int Id { get; set; }
         public List<CartItem> Items { get; set; } = new List<CartItem>();
         public string UserId { get; set; }
-        public IdentityUser User { get; set; }
     }
 }

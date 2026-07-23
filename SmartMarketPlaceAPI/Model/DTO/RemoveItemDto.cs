@@ -2,5 +2,6 @@
 {
     public class RemoveItemDto
     {
+        public Guid ProductId { get; set; }
     }
 }

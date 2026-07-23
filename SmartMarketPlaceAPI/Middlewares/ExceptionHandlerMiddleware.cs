@@ -44,7 +44,9 @@ namespace SmartMarketPlaceAPI.Middlewares
                 var error = new
                 {
                     Id = errorId,
-                    ErrorMessage = "Something went wrong ! We are looking into resolving this "
+                    ErrorMessage = ex.Message,
+                    InnerException = ex.InnerException?.Message,
+                    StackTrace = ex.StackTrace
                 };
 
                 await httpContext.Response.WriteAsJsonAsync(error);  //what is this one ? Why we are  writing it like this one ? 

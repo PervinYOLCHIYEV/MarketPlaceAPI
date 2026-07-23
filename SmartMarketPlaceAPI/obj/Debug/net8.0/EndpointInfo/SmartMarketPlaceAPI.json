@@ -124,17 +124,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddUserAddressDto"
+                "$ref": "#/components/schemas/UpdateUserAddressDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddUserAddressDto"
+                "$ref": "#/components/schemas/UpdateUserAddressDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/AddUserAddressDto"
+                "$ref": "#/components/schemas/UpdateUserAddressDto"
               }
             }
           }
@@ -243,7 +243,7 @@
         }
       }
     },
-    "/api/Carts": {
+    "/api/Carts/AddItem": {
       "post": {
         "tags": [
           "Carts"
@@ -272,7 +272,9 @@
             "description": "OK"
           }
         }
-      },
+      }
+    },
+    "/api/Carts": {
       "put": {
         "tags": [
           "Carts"
@@ -594,14 +596,14 @@
         }
       }
     },
-    "/api/Payments/pay/{id}": {
+    "/api/Payments/pay/{orderId}": {
       "post": {
         "tags": [
           "Payments"
         ],
         "parameters": [
           {
-            "name": "id",
+            "name": "orderId",
             "in": "path",
             "required": true,
             "schema": {
@@ -660,14 +662,14 @@
         }
       }
     },
-    "/api/Payments/get-payment-info/{id}": {
+    "/api/Payments/get-payment-info/{paymentId}": {
       "get": {
         "tags": [
           "Payments"
         ],
         "parameters": [
           {
-            "name": "id",
+            "name": "paymentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -885,6 +887,7 @@
       },
       "AddProductDto": {
         "required": [
+          "categoryId",
           "quantity",
           "price",
           "productName"
@@ -976,6 +979,12 @@
       },
       "RemoveItemDto": {
         "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
         "additionalProperties": false
       },
       "UpdateCategoryDto": {
@@ -1030,6 +1039,32 @@
           "categoryId": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateUserAddressDto": {
+        "type": "object",
+        "properties": {
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

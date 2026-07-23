@@ -86,7 +86,10 @@ builder.Services.AddIdentityCore<IdentityUser>() //Add the core Identity system 
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
 builder.Services.AddScoped<IProductsRepository, SQLProductRepository>();
 builder.Services.AddScoped<ICartRepository, SQLCartRepository>();
-builder.Services.AddScoped<ICategoryRepository ,SQLCategoryRepository>();
+builder.Services.AddScoped<ICategoryRepository , SQLCategoryRepository>();
+builder.Services.AddScoped<IAddressRepository, SQLAddressRepository>();
+builder.Services.AddScoped<IOrderRepository, SQLOrderRepository>(); 
+builder.Services.AddScoped<IPaymentRepository, SQLPaymentRepository>();
 builder.Services.AddDbContext<MarketAuthDbContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("MarketAuth")));
 

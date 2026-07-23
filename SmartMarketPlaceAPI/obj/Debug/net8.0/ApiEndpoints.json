@@ -78,7 +78,7 @@
       },
       {
         "Name": "updateUserAddressDto",
-        "Type": "SmartMarketPlaceAPI.Model.DTO.AddUserAddressDto",
+        "Type": "SmartMarketPlaceAPI.Model.DTO.UpdateUserAddressDto",
         "IsRequired": true
       }
     ],
@@ -138,22 +138,6 @@
   },
   {
     "ContainingType": "SmartMarketPlaceAPI.Controllers.CartsController",
-    "Method": "AddToCart",
-    "RelativePath": "api/Carts",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "addItemDto",
-        "Type": "SmartMarketPlaceAPI.Model.DTO.AddItemDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "SmartMarketPlaceAPI.Controllers.CartsController",
     "Method": "UpdateItemQuantity",
     "RelativePath": "api/Carts",
     "HttpMethod": "PUT",
@@ -163,6 +147,22 @@
       {
         "Name": "updateItem",
         "Type": "SmartMarketPlaceAPI.Model.DTO.UpdateItemDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartMarketPlaceAPI.Controllers.CartsController",
+    "Method": "AddToCart",
+    "RelativePath": "api/Carts/AddItem",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "addItemDto",
+        "Type": "SmartMarketPlaceAPI.Model.DTO.AddItemDto",
         "IsRequired": true
       }
     ],
@@ -375,13 +375,13 @@
   {
     "ContainingType": "SmartMarketPlaceAPI.Controllers.PaymentsController",
     "Method": "GetPaymentById",
-    "RelativePath": "api/Payments/get-payment-info/{id}",
+    "RelativePath": "api/Payments/get-payment-info/{paymentId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "paymentId",
         "Type": "System.Int32",
         "IsRequired": true
       }
@@ -391,7 +391,7 @@
   {
     "ContainingType": "SmartMarketPlaceAPI.Controllers.PaymentsController",
     "Method": "Pay",
-    "RelativePath": "api/Payments/pay/{id}",
+    "RelativePath": "api/Payments/pay/{orderId}",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -402,7 +402,7 @@
         "IsRequired": true
       },
       {
-        "Name": "id",
+        "Name": "orderId",
         "Type": "System.Int32",
         "IsRequired": true
       }

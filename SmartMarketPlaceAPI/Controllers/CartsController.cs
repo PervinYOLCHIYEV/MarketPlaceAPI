@@ -33,12 +33,17 @@ namespace SmartMarketPlaceAPI.Controllers
             {
                 return Unauthorized("User not found in token");
             }
-            var cart = await repository.GetOrCreateCartAsync(userId);
+            var cart = await repository.GetCartAsync(userId);
+            if(cart == null)
+            {
+                return NotFound("Cart not found");
+            }
             var cartDto = mapper.Map<CartDto>(cart);
             return Ok(cartDto);
         }
 
         [HttpPost]
+        [Route("AddItem")]
         [Authorize(Roles = "User")]
         public async Task<IActionResult> AddToCart([FromBody] AddItemDto addItemDto)
         {
@@ -48,8 +53,7 @@ namespace SmartMarketPlaceAPI.Controllers
                 return Unauthorized("User not found in token");
             }
             var item = mapper.Map<CartItem>(addItemDto);
-            var cart = await repository.GetOrCreateCartAsync(userId);
-            var response = await repository.AddToCartAsync(item, cart);
+            var response = await repository.AddToCartAsync(item, userId);
             if (response.error != null)
             {
                 return BadRequest(response.error);
@@ -67,7 +71,11 @@ namespace SmartMarketPlaceAPI.Controllers
             {
                 return Unauthorized("User not found in token");
             }
-            var cart = await repository.GetOrCreateCartAsync(userId);
+            var cart = await repository.GetCartAsync(userId);
+            if(cart == null)
+            {
+                return NotFound("Cart not found");
+            }
             var item = mapper.Map<CartItem>(updateItem);
             var response = await repository.UpdateCartItemAsync(item, cart);
             if (response.error != null)
@@ -88,9 +96,18 @@ namespace SmartMarketPlaceAPI.Controllers
             {
                 return Unauthorized("User not found in token");
             }
-            var cart = await repository.GetOrCreateCartAsync(userId);
+
+            var cart = await repository.GetCartAsync(userId);
+
+            if(cart == null)
+            {
+                return NotFound("Cart not found");
+            }
+
             var item = mapper.Map<CartItem>(removeItem);
+
             var response = await repository.RemoveFromCartAsync(item, cart);
+
             if(response.error != null)
             {
                 return BadRequest(response.error);
@@ -112,6 +129,10 @@ namespace SmartMarketPlaceAPI.Controllers
             }
             
             var response = await repository.DeleteCartAsync(userId);
+            if(response == null)
+            {
+                return NotFound("Cart not found");
+            }
             return Ok(response);  
         }
     }

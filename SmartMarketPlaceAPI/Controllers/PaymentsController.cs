@@ -16,7 +16,7 @@ namespace SmartMarketPlaceAPI.Controllers
     {
         private readonly IPaymentRepository repository;
 
-        public IMapper mapper { get; }
+        private readonly IMapper mapper;
 
         public PaymentsController(IPaymentRepository repository , IMapper mapper)
         {
@@ -25,14 +25,14 @@ namespace SmartMarketPlaceAPI.Controllers
         }
         [HttpPost]
         [Authorize(Roles = "User")]
-        [Route("pay/{id:int}")]
-        public async Task<IActionResult> Pay([FromBody]BankCardDto bankCardDto, [FromRoute] int id)
+        [Route("pay/{orderId:int}")]
+        public async Task<IActionResult> Pay([FromBody]BankCardDto bankCardDto, [FromRoute] int orderId)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null)
                 return Unauthorized("User is not authenticated");
             
-            var pay= await repository.CreatePaymentAsync(userId , bankCardDto , id);
+            var pay= await repository.CreatePaymentAsync(userId , bankCardDto , orderId);
 
             if (pay.payment == null)
                 return BadRequest(pay.error);
@@ -66,14 +66,14 @@ namespace SmartMarketPlaceAPI.Controllers
 
         [HttpGet]
         [Authorize(Roles = "User")]
-        [Route("get-payment-info/{id:int}")]
-        public async Task<IActionResult> GetPaymentById(int id)
+        [Route("get-payment-info/{paymentId:int}")]
+        public async Task<IActionResult> GetPaymentById(int paymentId)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null)
                 return Unauthorized("User is not authenticated");
             
-            var payemnt = await repository.GetPaymentByIdAsync(userId , id);
+            var payemnt = await repository.GetPaymentByIdAsync(userId , paymentId);
 
             if (payemnt == null)
                 return NotFound();
